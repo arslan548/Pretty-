@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Nehu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd1dc,#ffe8f0,#fff5f8);
+padding:20px;
+position:relative;
+}
+
+.card{
+width:100%;
+max-width:380px;
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(15px);
+padding:28px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 15px 40px rgba(255,105,180,.18);
+z-index:2;
+}
+
+.sun{
+font-size:60px;
+animation:bounce 3s infinite;
+}
+
+h1{
+font-size:2rem;
+color:#ff4d88;
+margin-top:10px;
+}
+
+.message{
+margin-top:15px;
+font-size:.95rem;
+line-height:1.8;
+color:#555;
+min-height:120px;
+}
+
+.buttons{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-top:20px;
+}
+
+button{
+border:none;
+padding:14px;
+border-radius:50px;
+background:#ff4d88;
+color:white;
+font-size:.95rem;
+font-weight:600;
+cursor:pointer;
+}
+
+.reasonBox{
+display:none;
+margin-top:15px;
+padding:15px;
+border-radius:18px;
+background:#fff;
+color:#ff4d88;
+font-weight:600;
+font-size:.95rem;
+}
+
+.footer{
+margin-top:18px;
+font-size:.8rem;
+color:#888;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="sun">☀️</div>
+
+<h1>Good Morning Mera Bacha ♥️💫 </h1>
+
+<div class="message" id="typewriter"></div>
+
+<div class="buttons">
+
+<button onclick="showReason()">
+Reasons I Love You 😘❤️💫 
+</button>
+
+<button onclick="showCompliment()">
+Cute Compliment ✨
+</button>
+
+</div>
+
+<div class="reasonBox" id="reasonBox"></div>
+
+<div class="footer">
+Made with love for Nehu 💖
+</div>
+
+</div>
+
+<script>
+
+const morningText =
+`Good morning my beautiful Nehu ❤️
+
+I hope you slept peacefully.
+
+May your day be filled with happiness, smiles and beautiful moments.
+
+Never forget that you are loved, appreciated and incredibly special to me. 💕`;
+
+let i = 0;
+
+function typeWriter(){
+if(i < morningText.length){
+document.getElementById("typewriter").innerHTML += morningText.charAt(i);
+i++;
+setTimeout(typeWriter,35);
+}
+}
+typeWriter();
+
+const reasons = [
+"💖 Your smile brightens my day.",
+"🌸 You make ordinary moments special.",
+"🥰 Talking to you is my favorite part of every day.",
+"✨ You are beautiful inside and out.",
+"🌹 You make me feel understood.",
+"💕 Your laugh is adorable.",
+"☀️ Every morning feels better because of you.",
+"🫶 You are kind and caring.",
+"💌 You make my heart happy.",
+"👑 You will always be my favorite person.",
+"💍 And after all these reasons, I'd still need a thousand more to explain how much I love you. ❤️"
+];
+
+let reasonIndex = 0;
+
+function showReason(){
+const box = document.getElementById("reasonBox");
+box.style.display="block";
+box.innerHTML=reasons[reasonIndex];
+
+reasonIndex++;
+
+if(reasonIndex>=reasons.length){
+reasonIndex=0;
+}
+}
+
+const compliments = [
+"😍 You're prettier than every sunrise.",
+"🌹 Your smile deserves its own holiday.",
+"✨ You're the cutest notification I could ever receive.",
+"💕 You make my world brighter.",
+"🥺 You're my favorite person.",
+"💖 You look beautiful even in my imagination.",
+"🌸 You're the best thing that happened to me."
+];
+
+function showCompliment(){
+const box=document.getElementById("reasonBox");
+box.style.display="block";
+
+box.innerHTML=
+compliments[Math.floor(Math.random()*compliments.length)];
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML=
+["💖","💕","💗","🌸"][Math.floor(Math.random()*4)];
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*15)+"px";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
